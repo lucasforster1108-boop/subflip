@@ -1,4 +1,4 @@
-[English](README.md) | [中文](README_zh.md)
+[English](README.md) | [简体中文](README_zh.md) | [繁體中文](README_zh-Hant.md) | [日本語](README_ja.md) | [한국어](README_ko.md) | [Русский](README_ru.md)
 
 # subflip
 
@@ -12,13 +12,15 @@
 
 ## 功能
 
-- 解析 `vless://`、`vmess://`、`trojan://`、`ss://` 链接，一行一条
+- 解析 `vless://`、`vmess://`、`trojan://`、`ss://`、`hysteria2://`（或 `hy2://`）、`tuic://` 链接，一行一条
 - 直接喂 base64 订阅也可以，会自动识别并解码
-- 传输层支持 tcp、websocket、grpc；TLS 和 Reality（公钥 / short-id / 指纹都带上）
-- 三种输出：
+- 传输层支持 tcp、websocket、grpc、httpupgrade、h2；TLS 和 Reality（公钥 / short-id / spiderX / 指纹都带上）
+- 节点重名自动改名（`名-2`、`名-3`……）——重名的配置 Clash 和 sing-box 会直接拒载
+- 四种输出：
   - `to-clash`：`proxies:` YAML 片段，加 `--full` 输出一份能直接跑的完整配置
-  - `to-singbox`：`outbounds` JSON
+  - `to-singbox`：`outbounds` JSON，加 `--full` 输出完整配置
   - `to-links`：把链接规范化重写一遍，适合清理乱七八糟的订阅
+  - `to-sub`：把链接打包回一坨 base64 订阅
 
 ## 用法
 
@@ -26,14 +28,18 @@
 # 链接 -> Clash 节点片段
 python3 subflip.py to-clash links.txt
 
-# 链接 -> 完整 Clash 配置（端口、一个策略组、MATCH 规则）
+# 链接 -> 完整 Clash 配置（mixed-port、一个策略组、MATCH 规则）
 python3 subflip.py to-clash links.txt --full -o config.yaml
 
-# 链接 -> sing-box outbounds
+# 链接 -> sing-box outbounds；加 --full 出完整配置
 python3 subflip.py to-singbox links.txt -o outbounds.json
+python3 subflip.py to-singbox links.txt --full -o config.json
 
 # base64 订阅 -> 明文链接
 python3 subflip.py to-links subscription.txt
+
+# 链接 -> base64 订阅
+python3 subflip.py to-sub links.txt
 
 # 也支持管道
 cat links.txt | python3 subflip.py to-clash
@@ -43,10 +49,20 @@ cat links.txt | python3 subflip.py to-clash
 
 `examples/` 里有样例输入和它实际生成的输出，可以先对一眼再用。
 
+## 更新日志
+
+### v1.1.0
+
+- 新增协议：Hysteria2、TUIC
+- 新增传输：httpupgrade、h2；Reality 的 spiderX（`spx`）、Trojan/VMess 的客户端指纹不再被丢掉
+- VMess 的 SNI 不再拿 WebSocket 的 Host 头瞎顶
+- 重名自动去重，不再产出 Clash/sing-box 拒载的配置
+- sing-box 补上 `--full`（inbounds＋selector＋route）；新增 `to-sub` 把链接打包成 base64 订阅
+- Clash `--full` 改用 `mixed-port`，弃用已过时的 `port`/`socks-port` 组合
+
 ## 说清楚的局限
 
 - 只做转换，不负责拉取订阅。内容自己粘进来——离线是故意的设计。
-- 暂不支持 Hysteria2 / TUIC，我自己不用，就不装样子支持了。
 - Shadowsocks 插件只做基础处理（SIP002 的 `plugin` 字段原样带过去，不解析）。
 
 ## 许可证

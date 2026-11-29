@@ -3,3 +3,6 @@ vless://22222222-3333-4444-5555-666666666666@cdn.example.com:8443?encryption=non
 vmess://eyJ2IjoiMiIsInBzIjoiVk1FU1MtRXhhbXBsZSIsImFkZCI6IjE5OC41MS4xMDAuMjMiLCJwb3J0IjoiNDQzIiwiaWQiOiIzMzMzMzMzMy00NDQ0LTU1NTUtNjY2Ni03Nzc3Nzc3Nzc3NyIsImFpZCI6IjAiLCJzY3kiOiJhdXRvIiwibmV0Ijoid3MiLCJ0eXBlIjoibm9uZSIsImhvc3QiOiJ2bWVzcy5leGFtcGxlLmNvbSIsInBhdGgiOiIvdm1lc3MiLCJ0bHMiOiJ0bHMiLCJzbmkiOiJ2bWVzcy5leGFtcGxlLmNvbSJ9
 trojan://p4ssw0rd@198.51.100.77:443?sni=trojan.example.com#Trojan-Example
 ss://YWVzLTI1Ni1nY206cGFzc3dvcmQxMjM@203.0.113.99:8388#SS-Example
+hysteria2://hy2pass@203.0.113.55:443?sni=hy2.example.com&obfs=salamander&obfs-password=obfspass#HY2-Example
+tuic://44444444-5555-6666-7777-888888888888:tuicpass@198.51.100.88:10443?sni=tuic.example.com&alpn=h3&congestion_control=bbr#TUIC-Example
+vless://55555555-6666-7777-8888-999999999999@203.0.113.10:51776?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.apple.com&fp=chrome&pbk=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&type=tcp&sid=89d9857e#JP-Example

@@ -55,3 +55,36 @@ proxies:
     udp: true
     cipher: "aes-256-gcm"
     password: "password123"
+  - name: "HY2-Example"
+    type: hysteria2
+    server: "203.0.113.55"
+    port: 443
+    udp: true
+    password: "hy2pass"
+    sni: "hy2.example.com"
+    obfs: "salamander"
+    obfs-password: "obfspass"
+  - name: "TUIC-Example"
+    type: tuic
+    server: "198.51.100.88"
+    port: 10443
+    udp: true
+    uuid: "44444444-5555-6666-7777-888888888888"
+    password: "tuicpass"
+    sni: "tuic.example.com"
+    alpn: ["h3"]
+    congestion-controller: "bbr"
+    udp-relay-mode: "native"
+  - name: "JP-Example-2"
+    type: vless
+    server: "203.0.113.10"
+    port: 51776
+    udp: true
+    uuid: "55555555-6666-7777-8888-999999999999"
+    flow: "xtls-rprx-vision"
+    tls: true
+    servername: "www.apple.com"
+    client-fingerprint: "chrome"
+    reality-opts:
+      public-key: "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      short-id: "89d9857e"
